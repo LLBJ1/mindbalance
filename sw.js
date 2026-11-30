@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='mindbalance-shell-v1.1.2';
+const CACHE='mindbalance-shell-v1.1.4';
 const SHELL=['./','./index.html','./style.css','./vault.js','./app.js','./ui.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./คู่มือ.html'];
 const urls=new Set(SHELL.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
