@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='mindbalance-shell-v1.3.2';
-const SHELL=['./','./index.html','./style.css','./vault.js','./app.js','./ui.js','./smart.js','./device.js','./ocean.js','./experience.js','./experience.css','./mobile.css','./mobile.js','./library.js','./library.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./คู่มือ.html'];
+const CACHE='mindbalance-shell-v1.3.5';
+const SHELL=['./','./index.html','./style.css','./vault.js','./app.js','./ui.js','./smart.js','./device.js','./ocean.js','./experience.js','./experience.css','./mobile.css','./mobile.js','./library.js','./library.css','./design.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./คู่มือ.html'];
 const urls=new Set(SHELL.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});

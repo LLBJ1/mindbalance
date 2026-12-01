@@ -1,3 +1,19 @@
+# v1.3.5 — Ocean Design System
+Source: v1.3.4. Additive design.css; UI icon helpers, static labels, sound button labels and version/cache name updated. No new services or credentials. app.js differs only by VERSION. vault.js, smart.js, device.js, library.js and mobile.js unchanged. ocean.js and experience.js differ only by removal of duplicate wave emoji in sound labels. Static HTML: 24 pages, 16 forms, same 275 unique IDs. Local linked assets and service-worker shell references verified. All JS files checked with node --check.
+
+## Chromium in-memory UI checks (mock Google, local storage and vault)
+- Before and after: opened all 24 page routes at 320, 390, 768 and 1440 CSS pixels in Morning, Tropical, Sunset and Midnight; no document-level horizontal overflow in these states. After update repeated with populated sample records for check-in, task, routine, calendar, journal, note, medication, appointment, wallet and focus. 384 page/theme/width combinations in each pass; an additional 96 populated combinations with 125% font setting in Midnight. No page errors reported. Simple automated computed foreground/opaque ancestor background text contrast scan returned zero flagged visible direct text elements in these states. This is not a complete accessibility or WCAG audit: gradients, opacity, icon contrast, clipping, states not exercised, user content and external font rendering are not fully covered.
+- Retested sleep interval across midnight, same-time ambiguity, manual override, preset/skip, saving/reopening values, and six Rescue selections/results with four-theme contrast checks (>=4.5:1 on tested default Rescue card labels). Passed.
+- Retested library manager, search, pin/hide/reorder, recents/privacy, persistence/reset, all 20 destinations and Quick Capture task write/sync against mock API. Passed.
+- Mock-data screenshots at 390px; external Google font not loaded in the harness. Actual font delivery, real Google OAuth/Sheets/Calendar, IndexedDB, Safari/Android/PWA update, full keyboard/screen-reader flows, print/PDF output, all possible data and interaction states, and security review remain unverified. No change to cloud encryption or sync conflict rules. Back up before upgrading.
+
+# v1.3.4 targeted sleep hotfix
+Node syntax checks passed. Chromium in-memory harness with mocked Google API, storage and vault: 23:30–07:15 = 7.75, 23:30–08:10 = 8.67, same time ambiguous, 00:00–08:00 = 8, manual override preserved, preset 5 and skip preserved, explicit estimate, save and reload of 7.25 hours passed. Responsive widths 320/390/768/1440 all 4 themes; no horizontal overflow or page errors. Not tested on actual devices, live OAuth/Sheets or service worker update. Other modules not re-audited.
+
+# v1.3.3 targeted hotfix
+All JavaScript files passed node --check. Chromium in-memory harness with mock Google API, vault and localStorage: all 4 themes at 320, 390, 768 and 1440 px; no horizontal overflow; default text/background contrast >= 4.5:1; exactly one primary SVG icon per choice; six choice clicks and result headings; single selected state; 20 distinct App Library destinations present; no page errors. No physical-device testing, live Google OAuth/Sheets, or PWA update testing. Other screens not re-audited.
+
+Historical v1.3.2 results (not rerun):
 # Test results — v1.3.2
 
 Static: JS syntax, 24 original pages, 16 forms, all original IDs retained, unique IDs, shell references and ZIP integrity. Core vault.js, device.js, smart.js, ocean.js, experience.js unchanged. app.js changed version, navigation callback and clearing local menu preferences when clearing local vault; no event schema or OAuth change.
